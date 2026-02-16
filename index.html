@@ -6,36 +6,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ATTO DM IA - Login</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
         }
 
         body {
-            font-family: 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: #000000;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.1) 0%, transparent 20%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120vw;
+            height: 120vh;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0) 0%, #000000 100%);
+            pointer-events: none;
+            z-index: -1;
         }
 
         .login-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             width: 100%;
-            max-width: 400px;
-            animation: slideIn 0.5s ease-out;
+            max-width: 420px;
+            overflow: hidden;
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
         }
 
-        @keyframes slideIn {
+        /* Subtle neon accent line at top */
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.5), transparent);
+        }
+
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(-30px);
+                transform: translateY(20px);
             }
 
             to {
@@ -45,71 +81,90 @@
         }
 
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 40px 30px;
+            padding: 40px 40px 20px;
             text-align: center;
-            color: white;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.3));
         }
 
         .login-header h1 {
-            font-size: 32px;
-            margin-bottom: 5px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
         }
 
         .login-header p {
             font-size: 14px;
-            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.5);
         }
 
         .login-form {
-            padding: 40px 30px;
+            padding: 20px 40px 40px;
         }
 
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            font-weight: 500;
         }
 
         .form-group input {
             width: 100%;
-            padding: 14px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
             font-size: 15px;
             transition: all 0.3s ease;
             outline: none;
         }
 
         .form-group input:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #2563eb;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
         }
 
         .btn-login {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 10px;
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.5);
         }
 
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.6);
+            filter: brightness(1.1);
         }
 
         .btn-login:active {
@@ -117,39 +172,67 @@
         }
 
         .error-message {
-            background: #fee;
-            color: #c33;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #f87171;
             padding: 12px;
             border-radius: 8px;
             margin-bottom: 20px;
-            font-size: 14px;
+            font-size: 13px;
             display: none;
-            border-left: 4px solid #c33;
+            text-align: center;
         }
 
         .forgot-password {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 24px;
         }
 
         .forgot-password a {
-            color: #667eea;
+            color: rgba(255, 255, 255, 0.5);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             transition: color 0.3s ease;
         }
 
         .forgot-password a:hover {
-            color: #764ba2;
+            color: #ffffff;
         }
 
+        .signup-link {
+            text-align: center;
+            margin-top: 10px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .signup-link p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .signup-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .signup-link a:hover {
+            color: #93c5fd;
+        }
+
+        /* Modal Styles */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
             display: none;
             justify-content: center;
             align-items: center;
@@ -162,181 +245,137 @@
         }
 
         .modal-content {
-            background: white;
-            border-radius: 15px;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
             padding: 30px;
             width: 90%;
             max-width: 400px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            animation: slideUp 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.3s ease;
         }
 
-        @keyframes slideUp {
+        @keyframes scaleIn {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: scale(0.95);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: scale(1);
             }
         }
 
         .modal-header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .modal-header h2 {
-            color: #333;
-            font-size: 24px;
-            margin-bottom: 10px;
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 8px;
         }
 
         .modal-header p {
-            color: #666;
+            color: rgba(255, 255, 255, 0.5);
             font-size: 14px;
         }
 
         .modal-actions {
             display: flex;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 12px;
+            margin-top: 24px;
         }
 
         .btn-cancel {
             flex: 1;
             padding: 12px;
-            background: #e0e0e0;
-            color: #333;
-            border: none;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
         }
 
         .btn-cancel:hover {
-            background: #d0d0d0;
+            background: rgba(255, 255, 255, 0.1);
         }
 
         .btn-confirm {
             flex: 1;
             padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #2563eb;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
         }
 
         .btn-confirm:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            background: #1d4ed8;
         }
 
         .success-modal {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 10px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            padding: 12px;
+            border-radius: 8px;
             margin-bottom: 15px;
             font-size: 14px;
             display: none;
-            border-left: 4px solid #28a745;
             text-align: center;
         }
 
+        /* Notifications */
         .notification {
             position: fixed;
             top: 20px;
             right: 20px;
             padding: 16px 24px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             z-index: 10000;
             display: flex;
             align-items: center;
             gap: 12px;
             min-width: 300px;
-            max-width: 400px;
-            animation: slideInRight 0.4s ease, fadeOut 0.4s ease 2.6s;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        @keyframes slideInRight {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadeOut {
-            to {
-                opacity: 0;
-                transform: translateX(400px);
-            }
+            animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1), fadeOut 0.4s ease 2.6s;
         }
 
         .notification-error {
-            background: #fee;
-            color: #c33;
-            border-left: 4px solid #c33;
+            border-left: 4px solid #ef4444;
         }
 
         .notification-success {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
+            border-left: 4px solid #22c55e;
         }
 
         .notification-warning {
-            background: #fff3cd;
-            color: #856404;
-            border-left: 4px solid #ffc107;
+            border-left: 4px solid #eab308;
         }
 
         .notification-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border-left: 4px solid #17a2b8;
-        }
-
-        .notification-icon {
-            font-size: 20px;
-            flex-shrink: 0;
+            border-left: 4px solid #3b82f6;
         }
 
         .notification-close {
-            margin-left: auto;
-            background: none;
-            border: none;
-            font-size: 18px;
-            cursor: pointer;
-            opacity: 0.7;
-            transition: opacity 0.3s;
-            color: inherit;
-            padding: 0;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
         }
 
         .notification-close:hover {
-            opacity: 1;
+            color: white;
         }
     </style>
 </head>
@@ -344,8 +383,10 @@
 <body>
     <div class="login-container">
         <div class="login-header">
-            <h1>ATTO DM IA</h1>
-            <p>Automação Inteligente para Instagram</p>
+            <img src="https://krpophlzyxkzxeocgfow.supabase.co/storage/v1/object/public/Logo/Gemini_Generated_Image_v0mdlav0mdlav0md-removebg-preview.png"
+                alt="ATTO Corp Logo" class="logo-img">
+            <h1>Bem-vindo de volta</h1>
+            <p>Acesse seu painel de automação inteligente</p>
         </div>
 
         <form class="login-form" id="loginForm">
@@ -354,27 +395,26 @@
             </div>
 
             <div class="form-group">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                <label for="email">E-mail Corporativo</label>
+                <input type="email" id="email" name="email" placeholder="nome@empresa.com" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Senha</label>
-                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
             </div>
 
-            <button type="submit" class="btn-login">Entrar</button>
+            <button type="submit" class="btn-login">Acessar Painel</button>
 
             <div class="forgot-password">
                 <a href="#" onclick="openResetModal(event)">Esqueceu sua senha?</a>
             </div>
         </form>
 
-        <div
-            style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
-            <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 10px;">Não tem uma conta?</p>
-            <a href="register.html" style="color: #667eea; text-decoration: none; font-weight: 600; font-size: 15px;">
-                Criar conta gratuita →
+        <div class="signup-link">
+            <p>Ainda não tem acesso?</p>
+            <a href="register.html">
+                Criar uma conta nova →
             </a>
         </div>
     </div>

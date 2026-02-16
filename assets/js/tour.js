@@ -6,28 +6,28 @@
 const tourSteps = [
     {
         element: '#promptSection .card',
-        title: '🤖 Configure sua IA de Atendimento',
+        title: '<i class="ph ph-robot"></i> Configure sua IA de Atendimento',
         description: 'Aqui você define como sua inteligência artificial vai conversar com seus clientes no Instagram. Seja específico sobre o tom, personalidade e informações que ela pode fornecer.',
         hint: 'Dica: Comece com um prompt simples e vá refinando conforme testa as conversas. A prática leva à perfeição!',
         position: 'bottom'
     },
     {
         element: '#keywordsSection .card',
-        title: '⚡ Automação por Palavras-Chave',
+        title: '<i class="ph ph-lightning"></i> Automação por Palavras-Chave',
         description: 'Crie gatilhos inteligentes baseados em palavras específicas. Quando um cliente mencionar "preço", "orçamento" ou "como comprar", a IA responde automaticamente com as informações configuradas.',
         hint: 'Dica: Use sinônimos e variações das mesmas palavras-chave para capturar mais intenções de compra.',
         position: 'bottom'
     },
     {
         element: '#crmSection .crm-tab-content',
-        title: '📊 Seu CRM Completo',
+        title: '<i class="ph ph-kanban"></i> Seu CRM Completo',
         description: 'Visualize e gerencie todos os seus contatos em um quadro Kanban intuitivo. Arraste os cards entre colunas para mudar o status do lead e nunca perca uma oportunidade de venda.',
         hint: 'Dica: Mova os leads conforme o andamento das conversas e acompanhe o andamento do funil!',
         position: 'bottom'
     },
     {
         element: '#dashboardSection',
-        title: '📈 Dashboard completo para analise de resultados',
+        title: '<i class="ph ph-chart-line-up"></i> Dashboard completo para analise de resultados',
         description: 'Visualize no Dashboard de forma organizadas as principais informações como: Palavras-chave ativas, quantidade de leads, faturamento, gráfico de evolução de leads, distribuição de leads e funil de conversão. ',
         hint: 'Dica: Revise seus dados semanalmente para otimizar sua estratégia!',
         position: 'bottom'
@@ -114,27 +114,27 @@ function showWelcomeModal() {
     modal.innerHTML = `
         <div class="tour-welcome-content">
             <div class="tour-welcome-header">
-                <div class="tour-welcome-icon">👋</div>
+                <div class="tour-welcome-icon"><i class="ph ph-hand-waving"></i></div>
                 <h2>Bem-vindo ao ATTO DM IA!</h2>
                 <p>Que tal fazer um tour rápido para conhecer a plataforma?</p>
             </div>
             <div class="tour-welcome-body">
                 <div class="tour-welcome-feature">
-                    <div class="tour-welcome-feature-icon">🤖</div>
+                    <div class="tour-welcome-feature-icon"><i class="ph ph-robot"></i></div>
                     <div class="tour-welcome-feature-text">
                         <h3>IA Personalizada</h3>
                         <p>Configure sua inteligência artificial para atender no estilo da sua marca</p>
                     </div>
                 </div>
                 <div class="tour-welcome-feature">
-                    <div class="tour-welcome-feature-icon">⚡</div>
+                    <div class="tour-welcome-feature-icon"><i class="ph ph-lightning"></i></div>
                     <div class="tour-welcome-feature-text">
                         <h3>Automação Inteligente</h3>
                         <p>Respostas automáticas baseadas em palavras-chave específicas</p>
                     </div>
                 </div>
                 <div class="tour-welcome-feature">
-                    <div class="tour-welcome-feature-icon">📊</div>
+                    <div class="tour-welcome-feature-icon"><i class="ph ph-kanban"></i></div>
                     <div class="tour-welcome-feature-text">
                         <h3>CRM Completo</h3>
                         <p>Gerencie todos os seus leads visualmente em um quadro Kanban</p>
@@ -146,7 +146,7 @@ function showWelcomeModal() {
                     Pular Tour
                 </button>
                 <button class="tour-welcome-btn tour-welcome-btn-start" onclick="closeWelcomeModal(true)">
-                    Começar Tour 🚀
+                    Começar Tour <i class="ph ph-rocket-launch"></i>
                 </button>
             </div>
         </div>
@@ -370,7 +370,7 @@ function createTooltip(stepIndex, element, stepData) {
             <div class="tour-tooltip-description">${stepData.description}</div>
             ${stepData.hint ? `
                 <div class="tour-hint">
-                    <span class="tour-hint-icon">💡</span>
+                    <span class="tour-hint-icon"><i class="ph ph-lightbulb"></i></span>
                     <span>${stepData.hint}</span>
                 </div>
             ` : ''}
@@ -441,7 +441,7 @@ function previousStep() {
  * Pula o tour
  */
 function skipTour() {
-    if (confirm('Tem certeza que deseja pular o tour?\n\nVocê pode iniciá-lo novamente a qualquer momento clicando no botão de ajuda (❓) no canto inferior direito.')) {
+    if (confirm('Tem certeza que deseja pular o tour?\n\nVocê pode iniciá-lo novamente a qualquer momento clicando no botão de ajuda no canto inferior direito.')) {
         endTour(false);
     }
 }
@@ -455,7 +455,7 @@ function finishTour() {
 
     // Aguardar um pouco para mostrar confetes
     setTimeout(() => {
-        showNotification('🎉 Parabéns! Você concluiu o tour!\n\nAgora você está pronto para automatizar seu atendimento no Instagram com IA!', 'success');
+        showNotification('Parabéns! Você concluiu o tour!\n\nAgora você está pronto para automatizar seu atendimento no Instagram com IA!', 'success');
         endTour(true);
     }, 800);
 }
@@ -525,7 +525,7 @@ function createConfetti() {
 function createHelpButton() {
     const button = document.createElement('button');
     button.className = 'tour-help-button';
-    button.innerHTML = '❓';
+    button.innerHTML = '<i class="ph ph-question"></i>';
     button.title = 'Iniciar Tour Guiado';
     button.onclick = restartTour;
 

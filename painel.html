@@ -10,10 +10,11 @@
     <link rel="stylesheet" href="assets/css/crm.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/tour.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
 </head>
 
-<body data-theme="light">
+<body data-theme="dark">
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -24,19 +25,21 @@
     <!-- Navbar Superior -->
     <nav class="navbar">
         <div class="navbar-left">
-            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="ph ph-list"></i>
+            </button>
             <h1>ATTO DM IA</h1>
         </div>
         <div class="navbar-right">
-            <div class="theme-toggle" onclick="toggleTheme()">
+            <div class="theme-toggle" onclick="toggleTheme()" style="display: none;">
                 <div class="theme-toggle-slider">
-                    <span id="themeIcon">☀️</span>
+                    <span id="themeIcon"><i class="ph ph-sun"></i></span>
                 </div>
             </div>
             <div class="user-info">
                 <div class="user-menu">
                     <div class="user-avatar" id="userAvatar" onclick="toggleUserDropdown()">
-                        U
+                        <i class="ph ph-user"></i>
                     </div>
                     <div class="user-dropdown" id="userDropdown">
                         <div class="dropdown-header">
@@ -47,12 +50,12 @@
                         </div>
                         <div class="dropdown-menu">
                             <div class="dropdown-item" onclick="openChangePasswordModal()">
-                                <span class="dropdown-item-icon">🔐</span>
+                                <i class="ph ph-lock-key dropdown-item-icon"></i>
                                 Alterar Senha
                             </div>
                             <div class="dropdown-divider"></div>
                             <div class="dropdown-item" onclick="logout()">
-                                <span class="dropdown-item-icon">🚪</span>
+                                <i class="ph ph-sign-out dropdown-item-icon"></i>
                                 Sair
                             </div>
                         </div>
@@ -75,19 +78,19 @@
             <nav class="sidebar-menu">
 
                 <a href="#" class="menu-item active" onclick="showSection('dashboard', event)">
-                    <span class="menu-icon">📈</span>
+                    <i class="ph ph-chart-line-up menu-icon"></i>
                     <span>Dashboard</span>
                 </a>
                 <a href="#" class="menu-item" onclick="showSection('prompt', event)">
-                    <span class="menu-icon">🤖</span>
+                    <i class="ph ph-robot menu-icon"></i>
                     <span>Prompt da IA</span>
                 </a>
                 <a href="#" class="menu-item" onclick="showSection('keywords', event)">
-                    <span class="menu-icon">⚡</span>
+                    <i class="ph ph-lightning menu-icon"></i>
                     <span>Palavras-Chave</span>
                 </a>
                 <a href="#" class="menu-item" onclick="showSection('crm', event)">
-                    <span class="menu-icon">📊</span>
+                    <i class="ph ph-kanban menu-icon"></i>
                     <span>CRM</span>
                 </a>
             </nav>
@@ -99,7 +102,7 @@
             <div id="promptSection" class="content-section" style="display: none;">
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-icon">🤖</div>
+                        <div class="card-icon"><i class="ph ph-robot"></i></div>
                         <h2>Prompt da IA de Atendimento</h2>
                     </div>
 
@@ -121,7 +124,7 @@
             <div id="keywordsSection" class="content-section" style="display: none;">
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-icon">⚡</div>
+                        <div class="card-icon"><i class="ph ph-lightning"></i></div>
                         <h2>Automação por Palavras-Chave</h2>
                     </div>
 
@@ -130,7 +133,7 @@
                     </div>
 
                     <button class="btn btn-success" onclick="addNewKeyword()">
-                        <span>➕</span> Adicionar Nova Palavra-chave
+                        <span><i class="ph ph-plus"></i></span> Adicionar Nova Palavra-chave
                     </button>
                 </div>
             </div>
@@ -140,13 +143,13 @@
                 <!-- Abas do CRM -->
                 <div class="crm-tabs">
                     <button class="crm-tab active" onclick="showCrmTab('kanban')">
-                        <span>📊</span> Visualizar CRM
+                        <span><i class="ph ph-kanban"></i></span> Visualizar CRM
                     </button>
                     <button class="crm-tab" onclick="showCrmTab('config')">
-                        <span>⚙️</span> Configurar Colunas
+                        <span><i class="ph ph-gear"></i></span> Configurar Colunas
                     </button>
                     <button class="crm-tab" onclick="showCrmTab('tags')">
-                        <span>🏷️</span> Gerenciar Tags
+                        <span><i class="ph ph-tag"></i></span> Gerenciar Tags
                     </button>
                 </div>
 
@@ -154,7 +157,7 @@
                 <div id="kanbanTab" class="crm-tab-content">
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-icon">👥</div>
+                            <div class="card-icon"><i class="ph ph-users"></i></div>
                             <h2>ATTO DM IA CRM</h2>
                         </div>
                         <div id="kanbanBoard">
@@ -167,7 +170,7 @@
                 <div id="configTab" class="crm-tab-content" style="display: none;">
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-icon">⚙️</div>
+                            <div class="card-icon"><i class="ph ph-gear"></i></div>
                             <h2>Configurar Colunas do Kanban</h2>
                         </div>
                         <p style="color: var(--text-secondary); margin-bottom: 20px;">
@@ -179,7 +182,7 @@
                         </div>
 
                         <button class="btn btn-success" onclick="addNewColumn()">
-                            <span>➕</span> Adicionar Nova Coluna
+                            <span><i class="ph ph-plus"></i></span> Adicionar Nova Coluna
                         </button>
                     </div>
                 </div>
@@ -188,7 +191,7 @@
                 <div id="tagsTab" class="crm-tab-content" style="display: none;">
                     <div class="card">
                         <div class="card-header">
-                            <div class="card-icon">🏷️</div>
+                            <div class="card-icon"><i class="ph ph-tag"></i></div>
                             <h2>Gerenciar Tags</h2>
                         </div>
                         <p style="color: var(--text-secondary); margin-bottom: 20px;">
@@ -200,7 +203,7 @@
                         </div>
 
                         <button class="btn btn-success" onclick="addNewTag()">
-                            <span>➕</span> Adicionar Nova Tag
+                            <span><i class="ph ph-plus"></i></span> Adicionar Nova Tag
                         </button>
                     </div>
                 </div>
@@ -211,7 +214,7 @@
                 <!-- Ações Rápidas -->
                 <div class="quick-actions">
                     <div class="quick-actions-header">
-                        <div class="card-icon">⚡</div>
+                        <div class="card-icon"><i class="ph ph-lightning"></i></div>
                         <h2 class="quick-actions-title">Ações Rápidas</h2>
                     </div>
                     <div id="quickActionsContainer"></div>
@@ -223,7 +226,7 @@
                 <!-- Gráfico de Evolução de Leads -->
                 <div class="chart-card" style="grid-column: 1 / -1; margin-bottom: 20px;">
                     <div class="chart-header">
-                        <h3 class="chart-title">📈 Evolução de Leads</h3>
+                        <h3 class="chart-title"><i class="ph ph-chart-line-up"></i> Evolução de Leads</h3>
                         <div class="chart-options" id="leadsEvolution-options">
                             <button class="chart-option active" onclick="toggleLeadsEvolutionPeriod(7)">7 dias</button>
                             <button class="chart-option" onclick="toggleLeadsEvolutionPeriod(14)">14 dias</button>
@@ -285,7 +288,7 @@
                             placeholder="Digite sua nova senha" required oninput="checkPasswordStrength()">
                         <button type="button" class="toggle-password"
                             onclick="togglePasswordVisibility('newPassword', this)">
-                            👁️
+                            <i class="ph ph-eye"></i>
                         </button>
                     </div>
                     <div class="password-strength">
@@ -304,7 +307,7 @@
                             placeholder="Confirme sua nova senha" required>
                         <button type="button" class="toggle-password"
                             onclick="togglePasswordVisibility('confirmPassword', this)">
-                            👁️
+                            <i class="ph ph-eye"></i>
                         </button>
                     </div>
                 </div>

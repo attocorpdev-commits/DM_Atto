@@ -430,7 +430,7 @@ async function fetchRecentActivities() {
                 type: 'crm',
                 action: `Novo lead: ${lead.nome || lead.instagram || 'Sem nome'}`,
                 time: formatTimeAgo(lead.created_at),
-                icon: '👤'
+                icon: '<i class="ph ph-user"></i>'
             });
         });
 
@@ -439,7 +439,7 @@ async function fetchRecentActivities() {
                 type: 'automation',
                 action: `Coluna "${column.nome}" ${column.status === 'active' ? 'configurada' : 'modificada'}`,
                 time: formatTimeAgo(column.created_at),
-                icon: '📊'
+                icon: '<i class="ph ph-kanban"></i>'
             });
         });
 
@@ -487,12 +487,12 @@ function renderMetrics() {
                         <div class="metric-title">Palavras-Chave Ativas</div>
                         <div class="metric-value">${dashboardData.metrics.keywords.active}</div>
                         <div class="metric-change ${dashboardData.metrics.keywords.isPositive ? 'positive' : 'negative'}">
-                            <span class="metric-change-icon">📊</span>
+                            <span class="metric-change-icon"><i class="ph ph-chart-bar"></i></span>
                             ${dashboardData.metrics.keywords.activationRate}% ativas
                         </div>
                         <div class="metric-description">Total: ${dashboardData.metrics.keywords.total} palavras</div>
                     </div>
-                    <div class="metric-icon keywords">⚡</div>
+                    <div class="metric-icon keywords"><i class="ph ph-lightning"></i></div>
                 </div>
             </div>
             
@@ -502,24 +502,24 @@ function renderMetrics() {
                         <div class="metric-title">Leads no CRM</div>
                         <div class="metric-value">${dashboardData.metrics.leads.total}</div>
                         <div class="metric-change ${dashboardData.metrics.leads.isPositive ? 'positive' : 'negative'}">
-                            <span class="metric-change-icon">${dashboardData.metrics.leads.isPositive ? '↑' : '↓'}</span>
+                            <span class="metric-change-icon">${dashboardData.metrics.leads.isPositive ? '<i class="ph ph-arrow-up"></i>' : '<i class="ph ph-arrow-down"></i>'}</span>
                             +${dashboardData.metrics.leads.new} novos
                         </div>
                         <div class="metric-description">Últimos 7 dias</div>
                     </div>
-                    <div class="metric-icon crm">📊</div>
+                    <div class="metric-icon crm"><i class="ph ph-kanban"></i></div>
                 </div>
             </div>
 
             <div class="metric-card" >
                 <div class="metric-header">
                     <span class="metric-label">FATURAMENTO TOTAL</span>
-                    <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">💰</div>
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"><i class="ph ph-currency-dollar"></i></div>
                 </div>
                 <div class="metric-value">R$ ${formatarValorBRL(metrics.revenue.total)}</div>
                 <div class="metric-footer">
                     <span class="metric-change ${metrics.revenue.isPositive ? 'positive' : 'negative'}">
-                        ${metrics.revenue.isPositive ? '↑' : '↓'} ${Math.abs(metrics.revenue.growth)}% últimos 7 dias
+                        ${metrics.revenue.isPositive ? '<i class="ph ph-arrow-up"></i>' : '<i class="ph ph-arrow-down"></i>'} ${Math.abs(metrics.revenue.growth)}% últimos 7 dias
                     </span>
                     <span class="metric-detail">${metrics.revenue.leads} leads com valor</span>
                 </div>
@@ -548,7 +548,7 @@ function renderLeadsEvolutionChart() {
     const data = dashboardData.charts.leadsEvolution;
 
     if (data.length === 0) {
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-description">Nenhum lead com data de criação</div></div>';
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ph ph-chart-bar"></i></div><div class="empty-description">Nenhum lead com data de criação</div></div>';
         return;
     }
 
@@ -638,7 +638,7 @@ function renderLeadsByColumnChart() {
     const data = dashboardData.charts.leadsByColumn;
 
     if (data.length === 0) {
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-description">Nenhum dado disponível</div></div>';
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ph ph-chart-bar"></i></div><div class="empty-description">Nenhum dado disponível</div></div>';
         return;
     }
 
@@ -749,7 +749,7 @@ function renderKeywordPerformanceChart() {
     const data = dashboardData.charts.keywordPerformance;
 
     if (data.length === 0) {
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">⚡</div><div class="empty-description">Nenhuma palavra-chave ativa</div></div>';
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ph ph-lightning"></i></div><div class="empty-description">Nenhuma palavra-chave ativa</div></div>';
         return;
     }
 
@@ -800,7 +800,7 @@ function renderConversionFunnelChart() {
     const data = dashboardData.charts.conversionFunnel;
 
     if (data.length === 0) {
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">🔄</div><div class="empty-description">Configure as colunas do CRM</div></div>';
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="ph ph-arrows-clockwise"></i></div><div class="empty-description">Configure as colunas do CRM</div></div>';
         return;
     }
 
@@ -832,7 +832,7 @@ function renderActivityTimeline() {
     if (activities.length === 0) {
         container.innerHTML = `
             <div class="empty-state">
-                <div class="empty-icon">📝</div>
+                <div class="empty-icon"><i class="ph ph-note"></i></div>
                 <div class="empty-title">Nenhuma atividade recente</div>
                 <div class="empty-description">As atividades aparecerão aqui quando você começar a usar o sistema</div>
             </div>
@@ -865,15 +865,15 @@ function renderQuickActions() {
     container.innerHTML = `
         <div class="actions-grid">
             <a href="#" class="action-button" onclick="showSection('prompt'); return false;">
-                <span class="action-icon">🤖</span>
+                <span class="action-icon"><i class="ph ph-robot"></i></span>
                 <span class="action-label">Configurar IA</span>
             </a>
             <a href="#" class="action-button" onclick="showSection('keywords'); return false;">
-                <span class="action-icon">⚡</span>
+                <span class="action-icon"><i class="ph ph-lightning"></i></span>
                 <span class="action-label">Palavra-chave</span>
             </a>
             <a href="#" class="action-button" onclick="showSection('crm'); return false;">
-                <span class="action-icon">📊</span>
+                <span class="action-icon"><i class="ph ph-kanban"></i></span>
                 <span class="action-label">Ver CRM</span>
             </a>
             <!--<a href="#" class="action-button" onclick="exportDashboardData(); return false;">

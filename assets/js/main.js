@@ -9,7 +9,7 @@ function toggleTheme() {
     body.setAttribute('data-theme', newTheme);
 
     const themeIcon = document.getElementById('themeIcon');
-    themeIcon.textContent = newTheme === 'light' ? '☀️' : '🌙';
+    themeIcon.innerHTML = newTheme === 'light' ? '<i class="ph ph-sun"></i>' : '<i class="ph ph-moon"></i>';
 
     localStorage.setItem('theme', newTheme);
 }
@@ -18,7 +18,7 @@ function toggleTheme() {
 function loadTheme() {
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.body.setAttribute('data-theme', savedTheme);
-    document.getElementById('themeIcon').textContent = savedTheme === 'light' ? '☀️' : '🌙';
+    document.getElementById('themeIcon').innerHTML = savedTheme === 'light' ? '<i class="ph ph-sun"></i>' : '<i class="ph ph-moon"></i>';
 }
 
 // Toggle Sidebar Mobile
@@ -564,10 +564,10 @@ function showNotification(message, type = 'info') {
     existingNotifications.forEach(n => n.remove());
 
     const icons = {
-        error: '❌',
-        success: '✓',
-        warning: '⚠️',
-        info: 'ℹ️'
+        error: '<i class="ph ph-x-circle"></i>',
+        success: '<i class="ph ph-check-circle"></i>',
+        warning: '<i class="ph ph-warning"></i>',
+        info: '<i class="ph ph-info"></i>'
     };
 
     const notification = document.createElement('div');
@@ -575,7 +575,7 @@ function showNotification(message, type = 'info') {
     notification.innerHTML = `
         <span class="notification-icon">${icons[type]}</span>
         <span>${message}</span>
-        <button class="notification-close" onclick="this.parentElement.remove()">✕</button>
+        <button class="notification-close" onclick="this.parentElement.remove()"><i class="ph ph-x"></i></button>
     `;
 
     document.body.appendChild(notification);
@@ -623,10 +623,10 @@ function togglePasswordVisibility(inputId, button) {
     const input = document.getElementById(inputId);
     if (input.type === 'password') {
         input.type = 'text';
-        button.textContent = '🙈';
+        button.innerHTML = '<i class="ph ph-eye-slash"></i>';
     } else {
         input.type = 'password';
-        button.textContent = '👁️';
+        button.innerHTML = '<i class="ph ph-eye"></i>';
     }
 }
 

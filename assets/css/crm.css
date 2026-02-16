@@ -2,7 +2,7 @@
 
 #columnsContainer {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     padding: 20px 0;
     overflow-x: auto;
     overflow-y: visible;
@@ -11,30 +11,32 @@
 }
 
 #columnsContainer::-webkit-scrollbar {
-    height: 10px;
+    height: 8px;
 }
 
 #columnsContainer::-webkit-scrollbar-track {
-    background: var(--bg-secondary, #f5f7fa);
+    background: rgba(255, 255, 255, 0.02);
     border-radius: 10px;
     margin: 0 20px;
 }
 
 #columnsContainer::-webkit-scrollbar-thumb {
-    background: var(--border-color, #e0e0e0);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     transition: background 0.3s ease;
 }
 
 #columnsContainer::-webkit-scrollbar-thumb:hover {
-    background: #667eea;
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .column-item {
-    background: var(--bg-secondary, #f8f9fa);
-    border: 2px solid var(--border-color, #e0e0e0);
-    border-radius: 12px;
-    padding: 20px;
+    background: var(--bg-secondary);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
     position: relative;
     cursor: default;
     transition: all 0.3s ease;
@@ -44,22 +46,26 @@
     max-width: 350px;
     flex-shrink: 0;
     height: fit-content;
+    box-shadow: var(--shadow);
 }
 
 .column-item:hover {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(37, 99, 235, 0.3);
+    transform: translateY(-5px);
 }
 
 .column-item.dragging {
     opacity: 0.5 !important;
     transform: scale(0.98);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: #2563eb;
 }
 
 .column-item.inactive {
     opacity: 0.6;
-    background: var(--bg-secondary, #f0f0f0);
+    background: rgba(0, 0, 0, 0.2);
+    border-style: dashed;
 }
 
 .column-item-header {
@@ -68,46 +74,46 @@
     align-items: flex-start;
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 2px solid var(--border-color, #f0f0f0);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .column-item-header>div:first-child {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 .drag-handle {
     cursor: grab;
     font-size: 20px;
-    color: #999;
+    color: var(--text-tertiary);
     user-select: none;
     padding: 8px;
     margin: -8px 0 -8px -8px;
     transition: all 0.3s ease;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .drag-handle:hover {
-    color: #667eea;
-    background: rgba(102, 126, 234, 0.1);
-    transform: scale(1.1);
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .drag-handle:active {
     cursor: grabbing;
-    color: #667eea;
+    color: #2563eb;
 }
 
 .column-number {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--primary-gradient);
     color: white;
     padding: 6px 14px;
     border-radius: 8px;
     font-weight: 600;
     font-size: 13px;
     white-space: nowrap;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
 }
 
 .status-badge {
@@ -119,13 +125,15 @@
 }
 
 .status-badge.active {
-    background: #d4edda;
-    color: #155724;
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.2);
 }
 
 .status-badge.inactive {
-    background: #fff3cd;
-    color: #856404;
+    background: rgba(234, 179, 8, 0.1);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.2);
 }
 
 .column-form-group {
@@ -135,7 +143,7 @@
 .column-form-group label {
     display: block;
     margin-bottom: 10px;
-    color: var(--text-primary, #333);
+    color: var(--text-secondary);
     font-weight: 600;
     font-size: 14px;
 }
@@ -144,33 +152,34 @@
 .column-color-text {
     width: 100%;
     padding: 12px 15px;
-    border: 2px solid var(--border-color, #e0e0e0);
-    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     font-size: 14px;
     transition: all 0.3s ease;
     outline: none;
-    background: var(--bg-primary, white);
-    color: var(--text-primary, #333);
+    background: var(--input-bg);
+    color: var(--text-primary);
 }
 
 .column-name-input:focus,
 .column-color-text:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #2563eb;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
 .column-color-input {
     width: 60px;
     height: 40px;
-    border: 2px solid var(--border-color, #e0e0e0);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
-    background: var(--bg-primary, white);
+    background: var(--input-bg);
 }
 
 .help-text {
     font-size: 12px;
-    color: var(--text-secondary, #666);
+    color: var(--text-tertiary);
     margin-top: 8px;
     font-style: italic;
 }
@@ -178,19 +187,18 @@
 .column-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-top: auto;
     padding-top: 15px;
 }
 
 .btn-save-column {
     flex: 1;
-    /* min-width: 100px; */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--primary-gradient);
     color: white;
     border: none;
     padding: 12px 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
@@ -199,21 +207,22 @@
 
 .btn-save-column:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
 .btn-save-column:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
 }
 
 .btn-remove {
-    background: #ff4757;
-    color: white;
-    border: none;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
     padding: 6px 15px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
@@ -221,43 +230,48 @@
 }
 
 .btn-remove:hover {
-    background: #ff3838;
-    transform: scale(1.05);
+    background: clearInterval(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: white;
 }
 
 .btn-deactivate {
-    background: #ffa502;
-    color: white;
-    border: none;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
     transition: all 0.3s ease;
+    background: rgba(234, 179, 8, 0.1);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.2);
 }
 
 .btn-deactivate:hover {
-    background: #ff8800;
+    background: rgba(234, 179, 8, 0.2);
+    border-color: #eab308;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 165, 2, 0.3);
+    box-shadow: 0 5px 15px rgba(234, 179, 8, 0.1);
 }
 
 .btn-deactivate.active {
-    background: #2ecc71;
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.2);
 }
 
 .btn-deactivate.active:hover {
-    background: #27ae60;
-    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+    background: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+    box-shadow: 0 5px 15px rgba(34, 197, 94, 0.1);
 }
 
 .btn-delete {
-    background: #ff4757;
-    color: white;
-    border: none;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
@@ -265,9 +279,11 @@
 }
 
 .btn-delete:hover {
-    background: #ff3838;
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.1);
+    color: white;
 }
 
 .btn-deactivate:disabled,
@@ -281,67 +297,73 @@
 
 #kanbanBoard {
     scrollbar-width: thin;
-    scrollbar-color: var(--border-color, #e0e0e0) var(--bg-secondary, #f5f7fa);
+    scrollbar-color: rgba(255, 255, 255, 0.1) rgba(0, 0, 0, 0.1);
 }
 
 #kanbanBoard::-webkit-scrollbar {
-    height: 10px;
+    height: 8px;
 }
 
 #kanbanBoard::-webkit-scrollbar-track {
-    background: var(--bg-secondary, #f5f7fa);
+    background: rgba(255, 255, 255, 0.02);
     border-radius: 10px;
     margin: 0 20px;
 }
 
 #kanbanBoard::-webkit-scrollbar-thumb {
-    background: var(--border-color, #e0e0e0);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     transition: background 0.3s ease;
 }
 
 #kanbanBoard::-webkit-scrollbar-thumb:hover {
-    background: #667eea;
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .kanban-columns {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     overflow-x: auto;
     padding-bottom: 20px;
     min-height: 500px;
 }
 
 .kanban-column {
-    background: var(--bg-primary, #fff);
-    border-radius: 12px;
+    background: var(--bg-secondary);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 16px;
     min-width: 320px;
     max-width: 320px;
     flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
 }
 
 .kanban-column-header {
     padding: 15px 20px;
-    border-radius: 12px 12px 0 0;
+    border-radius: 16px 16px 0 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .kanban-column-header h3 {
     font-size: 16px;
     font-weight: 700;
     margin: 0;
+    color: var(--text-primary);
 }
 
 .kanban-count {
-    background: rgba(0, 0, 0, 0.1);
-    color: var(--text-primary, #333);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-primary);
     padding: 4px 10px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
+    border: 1px solid var(--border-color);
 }
 
 .kanban-cards {
@@ -352,46 +374,45 @@
 }
 
 .kanban-cards::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
 }
 
 .kanban-cards::-webkit-scrollbar-track {
-    background: var(--bg-secondary);
-    border-radius: 10px;
+    background: transparent;
 }
 
 .kanban-cards::-webkit-scrollbar-thumb {
-    background: var(--border-color);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
 }
 
 .kanban-cards::-webkit-scrollbar-thumb:hover {
-    background: #667eea;
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .kanban-empty-column {
     text-align: center;
     padding: 40px 20px;
-    color: var(--text-secondary, #999);
+    color: var(--text-tertiary);
     font-size: 14px;
 }
 
 .kanban-empty {
     text-align: center;
     padding: 80px 20px;
-    color: var(--text-secondary, #999);
+    color: var(--text-tertiary);
 }
 
 .kanban-empty h3 {
-    color: var(--text-primary, #666);
+    color: var(--text-secondary);
     margin-bottom: 10px;
     font-size: 20px;
 }
 
 .kanban-card {
-    background: var(--bg-primary, #fff);
-    border: 2px solid var(--border-color, #e0e0e0);
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     padding: 15px;
     margin-bottom: 12px;
     cursor: move;
@@ -399,8 +420,10 @@
 }
 
 .kanban-card:hover {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow);
     transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(37, 99, 235, 0.3);
 }
 
 .kanban-card-header {
@@ -414,7 +437,7 @@
     height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--border-color, #e0e0e0);
+    border: 1px solid var(--border-color);
 }
 
 .kanban-card-info {
@@ -424,31 +447,32 @@
 .kanban-card-name {
     font-weight: 600;
     font-size: 15px;
-    color: var(--text-primary, #333);
+    color: var(--text-primary);
     margin-bottom: 4px;
 }
 
 .kanban-card-instagram {
     font-size: 13px;
-    color: var(--text-secondary, #666);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .follow-badge {
-    background: #2ecc71;
-    color: white;
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
     padding: 2px 6px;
-    border-radius: 10px;
-    font-size: 7px;
+    border-radius: 8px;
+    font-size: 10px;
     font-weight: 600;
+    border: 1px solid rgba(34, 197, 94, 0.2);
 }
 
 .kanban-card-stats {
     padding: 10px 0;
-    border-top: 1px solid var(--border-color, #f0f0f0);
-    border-bottom: 1px solid var(--border-color, #f0f0f0);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
     margin-bottom: 10px;
 }
 
@@ -457,11 +481,12 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--text-secondary, #666);
+    color: var(--text-secondary);
 }
 
 .stat-icon {
     font-size: 16px;
+    color: var(--text-tertiary);
 }
 
 .kanban-card-actions {
@@ -475,7 +500,7 @@
     flex: 1;
     padding: 8px 12px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
@@ -483,28 +508,28 @@
 }
 
 .btn-card-view {
-    background: var(--bg-secondary, #f5f7fa);
-    color: var(--text-primary, #333);
-    border: 1px solid var(--border-color, #e0e0e0);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
 }
 
 .btn-card-view:hover {
-    background: #667eea;
+    background: rgba(37, 99, 235, 0.2);
     color: white;
-    border-color: #667eea;
+    border-color: #2563eb;
     transform: translateY(-1px);
 }
 
 .btn-card-delete {
-    background: #fee;
-    color: #ff4757;
-    border: 1px solid #ffcdd2;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
 }
 
 .btn-card-delete:hover {
-    background: #ff4757;
+    background: rgba(239, 68, 68, 0.2);
     color: white;
-    border-color: #ff4757;
+    border-color: #ef4444;
     transform: translateY(-1px);
 }
 

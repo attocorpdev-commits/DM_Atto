@@ -64,11 +64,11 @@ function createColumnItem(id, nome = '', cor = '#667eea', ordem = 1, status = 'a
     newColumn.innerHTML = `
         <div class="column-item-header">
             <div style="display: flex; align-items: center; gap: 10px;">
-                <div class="drag-handle" title="Arrastar para reordenar">⋮⋮</div>
+                <div class="drag-handle" title="Arrastar para reordenar"><i class="ph ph-dots-six-vertical"></i></div>
                 <span class="column-number">Coluna #${ordem}</span>
                 ${id ? `<span class="status-badge ${statusClass}">${statusText}</span>` : ''}
             </div>
-            ${!id ? `<button class="btn-remove" onclick="cancelNewColumn(this)">✕ Cancelar</button>` : ''}
+            ${!id ? `<button class="btn-remove" onclick="cancelNewColumn(this)"><i class="ph ph-x"></i> Cancelar</button>` : ''}
         </div>
         
         <div class="column-form-group">
@@ -542,7 +542,7 @@ async function renderKanbanBoard() {
     if (columns.length === 0) {
         kanbanBoard.innerHTML = `
             <div class="kanban-empty">
-                <div style="font-size: 64px; margin-bottom: 20px;">📋</div>
+                <div class="empty-icon"><i class="ph ph-clipboard-text"></i></div>
                 <h3>Nenhuma coluna configurada</h3>
                 <p>Configure as colunas do Kanban para começar a organizar seus leads</p>
             </div>
@@ -614,7 +614,7 @@ function renderCards(clients) {
 
     clients.forEach(client => {
         const foto = client.foto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(client.nome) + '&background=667eea&color=fff';
-        const followIcon = client.seguidor ? '✓' : '';
+        const followIcon = client.seguidor ? '<i class="ph ph-check"></i>' : '';
         const hasValue = client.valor && parseFloat(client.valor) > 0;
         const valorFormatado = hasValue ? formatarValorBRL(client.valor) : null;
         const clientTag = allTags.find(tag => tag.id == client.tag_id && tag.status === 'active');
@@ -632,23 +632,23 @@ function renderCards(clients) {
                 </div>
                 <div class="kanban-card-stats">
                     <div class="kanban-stat">
-                        <span class="stat-icon">👥</span>
+                        <span class="stat-icon"><i class="ph ph-users"></i></span>
                         <span>${formatNumber(client.qtd_seguidores)} seguidores</span>
                     </div>
                     ${hasValue ? `
                         <div class="kanban-stat-value">
-                            <span class="stat-icon">💰</span>
+                            <span class="stat-icon"><i class="ph ph-currency-dollar"></i></span>
                             <span>R$ ${valorFormatado}</span>
                         </div>
                     ` : ''}
                     ${clientTag ? `
                         <div class="lead-tag" style="background: ${clientTag.cor};">
-                            🏷️ ${clientTag.tag}
+                            <i class="ph ph-tag"></i> ${clientTag.tag}
                         </div>
                     ` : ''}
                     <div class="card-field">
                         <label for="automacao-${client.id}" class="field-label">
-                            <span>🤖</span> Automação
+                            <span><i class="ph ph-robot"></i></span> Automação
                         </label>
                         <select 
                             id="automacao-${client.id}" 
